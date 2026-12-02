@@ -1,0 +1,190 @@
+/* ==========================================================================
+   1. Design tokens
+   ========================================================================== */
+:root {
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Oswald', sans-serif;
+  --color-bg: #0b0b0b;
+  --color-surface: #111111;
+  --nav-height: 72px;
+}
+
+/* ==========================================================================
+   2. Base typography and global states
+   ========================================================================== */
+html {
+  background: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.heading {
+  font-family: var(--font-display);
+  letter-spacing: 0.5px;
+}
+
+h1 { font-weight: 600; }
+h2 { font-weight: 500; }
+h3 { font-weight: 400; }
+
+/* Keyboard focus must be visible. Applies to every link and button. */
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   3. Navigation
+   ========================================================================== */
+.nav-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: #fff;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+
+/* ALTR. is the umbrella brand, so it gets the display face and full white */
+.nav-link--brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+/* Scroll progress bar, scaled by js/nav.js */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+}
+
+/* ==========================================================================
+   4. Text split (used by js/utils/split-words.js)
+   The mask clips each word while it rises. The padding keeps descenders visible.
+   ========================================================================== */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   5. Hero
+   Sizing lives here, not in Tailwind classes, so cascade order can't break it.
+   ========================================================================== */
+[data-hero] {
+  height: 100vh;
+  height: 100svh; /* correct on mobile browsers with dynamic toolbars */
+}
+
+.hero__bg {
+  position: absolute;
+  /* Oversized so parallax never reveals an edge */
+  inset: -10% 0;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.9)),
+    url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   6. Project cards
+   Note: no preserve-3d here. Cards use overflow:hidden, which flattens it.
+   ========================================================================== */
+.card {
+  will-change: transform;
+}
+
+/* ==========================================================================
+   7. altr. section
+   ========================================================================== */
+
+/* Umbrella image: block-level so it doesn't sit on a text baseline gap */
+.altr__hero-img {
+  display: block;
+}
+
+/* Pillar card media: fixed frame, image fills it */
+.altr-card__media {
+  height: 13rem;
+  overflow: hidden;
+  background: #1e1e1e;
+}
+
+.altr-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+/* Zoom the image only, never the card, so card tilt and GSAP stay clean */
+.card:hover .altr-card__media img {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   8. ALTR. link
+   Underline fades in on hover and focus. Colour shifts to white.
+   ========================================================================== */
+.altr-link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.25s ease, color 0.25s ease;
+}
+
+.altr-link:hover,
+.altr-link:focus-visible {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+/* ==========================================================================
+   9. Read more button (card)
+   Arrow nudges right on hover. Colours come from Tailwind utilities.
+   ========================================================================== */
+.read-more:hover .read-more__arrow {
+  transform: translateX(3px);
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Annointed Loveday, web developer and product builder." />
+  <title>Annointed Loveday · Web Developer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Oswald:wght@200..700&display=swap" />
+
+  <!-- Tailwind (Play CDN: fine for a portfolio, switch to a build step for production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Project styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="bg-[#0b0b0b] text-white antialiased">
+
+  <!-- Scroll progress bar (driven by js/nav.js) -->
+  <div data-progress class="progress" aria-hidden="true"></div>
+
+    <!-- ============================ NAV ============================ -->
+    <header data-nav class="fixed inset-x-0 top-0 z-50 nav-blur border-b border-white/5">
+    <nav class="flex justify-between items-center px-8 py-5">
+        <a href="#hero" class="heading uppercase text-xl tracking-tight">Annointed Loveday</a>
+
+        <div class="hidden md:flex space-x-8 text-sm font-light text-gray-300">
+        <a href="#altr" data-nav-link class="nav-link nav-link--brand">ALTR.</a>
+        <a href="#about" data-nav-link class="nav-link hover:text-white">About</a>
+        <a href="#projects" data-nav-link class="nav-link hover:text-white">Projects</a>
+        <a href="#contact" data-nav-link class="nav-link hover:text-white">Contact</a>
+        </div>
+    </nav>
+    </header>
+
+  <main>
+
+    <!-- ============================ HERO ============================ -->
+    <section id="hero" data-hero class="relative overflow-hidden flex items-center justify-center text-center">
+      <div data-hero-bg class="hero__bg pointer-events-none" aria-hidden="true"></div>
+
+      <div data-hero-content class="relative z-10 px-6 max-w-3xl">
+        <h1 data-hero-title class="text-5xl md:text-7xl mb-4 tracking-tight heading uppercase">
+          Annointed Loveday
+        </h1>
+
+        <p data-hero-sub class="text-lg md:text-2xl mb-8 font-light text-gray-300">
+          I build modern web apps &amp; digital products people actually use
+        </p>
+
+        <!-- Wrapper is animated by the intro; the link inside is animated by magnetic -->
+        <div data-hero-cta class="inline-block">
+          <a href="#projects" data-magnetic
+            class="inline-block bg-white text-black px-8 py-4 rounded-full font-medium text-sm tracking-wide hover:bg-gray-200 transition-colors duration-200 shadow-lg">
+            View my work
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ABOUT ============================ -->
+    <section id="about" class="py-28 px-6 max-w-3xl mx-auto text-center">
+      <h2 data-reveal-heading class="text-4xl mb-8 tracking-tight heading uppercase">About</h2>
+
+      <p data-reveal class="text-gray-300 text-lg leading-relaxed">
+        I’m a web developer and product builder focused on creating clean, functional, and scalable digital experiences.
+        I work primarily with <span class="text-white font-medium">React, Tailwind CSS, and Supabase</span>,
+        and I enjoy turning ideas into real products people can use.
+        <br><br>
+        I’ve built platforms like logistics tools, digital marketplaces, and productivity apps, always aiming for simplicity, performance, and good design.
+      </p>
+    </section>
+
+    <!-- ============================ PROJECTS ============================ -->
+    <section id="projects" class="py-28 px-6 bg-[#111111]">
+      <h2 data-reveal-heading class="text-4xl text-center mb-16 tracking-tight heading uppercase">Selected projects</h2>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+        <!-- TODO: swap in real project data -->
+        <article data-card class="card group bg-black/40 rounded-2xl overflow-hidden border border-white/5 hover:border-white/20 transition-colors duration-300">
+          <img src="./public/Screenshot%202026-03-19%20154946.png" alt="Cleva project screenshot"
+            loading="lazy" class="w-full h-52 object-contain bg-[#1e1e1e]" />
+          <div class="p-5">
+            <h3 class="text-xl mb-1 heading">Cleva</h3>
+            <p class="text-gray-400 text-sm">
+              A logistics company to handle all your basic needs, from product design to development.
+            </p>
+          </div>
+        </article>
+
+        <article data-card class="card group bg-black/40 rounded-2xl overflow-hidden border border-white/5 hover:border-white/20 transition-colors duration-300">
+          <img src="./public/Screenshot%202026-03-19%20162035.png" alt="Buildboard project screenshot"
+            loading="lazy" class="w-full h-52 object-contain bg-[#1e1e1e]" />
+          <div class="p-5">
+            <h3 class="text-xl mb-1 heading">Buildboard</h3>
+            <p class="text-gray-400 text-sm">
+              An AI-powered productivity app that helps developers turn ideas into MVPs, tasks, and structured workflows.
+            </p>
+          </div>
+        </article>
+
+        <!-- TODO: this description is identical to Buildboard's. Replace it. -->
+        <article data-card class="card group bg-black/40 rounded-2xl overflow-hidden border border-white/5 hover:border-white/20 transition-colors duration-300">
+          <img src="./public/Screenshot%202026-03-19%20155334.png" alt="Devroad project screenshot"
+            loading="lazy" class="w-full h-52 object-contain bg-[#1e1e1e]" />
+          <div class="p-5">
+            <h3 class="text-xl mb-1 heading">Devroad</h3>
+            <p class="text-gray-400 text-sm">
+              An AI-powered productivity app that helps developers turn ideas into MVPs, tasks, and structured workflows.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <p data-reveal class="text-center text-gray-500 text-sm mt-12 border-t border-white/5 pt-8 max-w-lg mx-auto">
+        <span class="inline-block animate-pulse">*</span> detailed case studies and code repositories available upon request
+      </p>
+    </section>
+
+    <section id="altr" class="py-28 px-6">
+        <div class="max-w-6xl mx-auto">
+
+        <header class="text-center max-w-2xl mx-auto mb-16">
+            <!-- Link wraps the heading (not inside it) so SplitWords can't strip it -->
+            <a href="https://github.com/ALTR32" target="_blank" rel="noopener noreferrer"
+                aria-label="ALTR. on GitHub" class="altr-link inline-block">
+                <h2 data-reveal-heading class="text-4xl md:text-5xl mb-6 tracking-tight heading">ALTR.</h2>
+            </a>
+
+            <!-- TODO: confirm the one-line mission -->
+            <p data-reveal class="text-gray-300 text-lg leading-relaxed">
+                <a href="https://github.com/ALTR32" target="_blank" rel="noopener noreferrer"
+                class="altr-link">ALTR</a>. is the umbrella over everything I build, make and plan. Software, music, and the company I'm building next all sit under one name.
+            </p>
+        </header>
+
+        <!-- Umbrella image. PLACEHOLDER: replace with a real photo when available. -->
+        <figure data-reveal class="relative overflow-hidden rounded-2xl border border-white/5 mb-8">
+          <img src="public/altr_image.jpg"
+            alt="Modern workspace, placeholder for the altr. umbrella image"
+            loading="lazy" class="altr__hero-img w-full h-[360px] md:h-[480px] object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-6 text-sm text-gray-200 bg-gradient-to-t from-black/80 to-transparent">
+            One name, all the arms.
+          </figcaption>
+        </figure>
+
+        <!-- Three pillars under the umbrella -->
+        <div class="grid md:grid-cols-3 gap-8">
+
+          <!-- PILLAR: Code -->
+          <article data-card class="card group bg-black/40 rounded-2xl overflow-hidden border border-white/5 hover:border-white/20 transition-colors duration-300">
+            <div class="altr-card__media">
+              <!-- PLACEHOLDER image -->
+              <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
+                alt="Code on a screen, placeholder for the Code pillar" loading="lazy" />
+            </div>
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-widest text-gray-500 mb-2">01 · Code</p>
+              <h3 class="text-xl mb-2 heading">Software &amp; products</h3>
+              <p class="text-gray-400 text-sm">
+                Web apps and digital products, from first idea to shipped product. See the projects below.
+              </p>
+            </div>
+          </article>
+
+          <!-- PILLAR: Music -->
+          <article data-card class="card group bg-black/40 rounded-2xl overflow-hidden border border-white/5 hover:border-white/20 transition-colors duration-300">
+            <div class="altr-card__media">
+              <!-- PLACEHOLDER image -->
+              <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1200&auto=format&fit=crop"
+                alt="Stage lights, placeholder for the Music pillar" loading="lazy" />
+            </div>
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-widest text-gray-500 mb-2">02 · Music</p>
+              <h3 class="text-xl mb-2 heading">Production</h3>
+              <p class="text-gray-400 text-sm">
+                Music production under the same name. <!-- TODO: add genres, releases or links -->
+              </p>
+            </div>
+          </article>
+
+          <!-- PILLAR: Ventures -->
+            <a href="#contact" data-card aria-label="The firm"
+            class="card group block bg-black/40 rounded-2xl overflow-hidden border border-white/5 hover:border-white/20 transition-colors duration-300">
+            <div class="altr-card__media">
+                <!-- PLACEHOLDER image -->
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
+                alt="" loading="lazy" />
+            </div>
+            <div class="p-5">
+                <p class="text-xs uppercase tracking-widest text-gray-500 mb-2">03 · Ventures</p>
+                <h3 class="text-xl mb-2 heading">The firm</h3>
+                <!-- TODO: describe the firm once it has a name and scope -->
+                <p class="text-gray-400 text-sm leading-relaxed">The company I'm building next.</p>
+            </div>
+            </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section id="contact" class="py-28 px-6 bg-[#111111] text-center">
+      <h2 data-reveal-heading class="text-4xl mb-5 tracking-tight heading uppercase">Let’s connect</h2>
+
+      <p data-reveal class="text-gray-400 mb-8 max-w-md mx-auto">
+        Got an idea, project, or opportunity? Let’s talk.
+      </p>
+
+      <!-- Wrapper is revealed on scroll; the link inside is animated by magnetic -->
+      <div data-reveal class="inline-block">
+        <a href="mailto:loveday8877@gmail.com" data-magnetic
+          class="inline-block bg-white text-black px-10 py-4 rounded-full font-medium text-sm tracking-wide hover:bg-gray-200 transition-colors duration-200 shadow-md">
+          My Email
+        </a>
+      </div>
+
+      <div data-reveal class="flex justify-center gap-10 mt-12 text-sm text-gray-400">
+        <a href="https://www.instagram.com/the_3.nigma" class="hover:text-white transition-colors"><img src="https://www.svgrepo.com/show/452229/instagram-1.svg" alt="Instagram" class="h-8"></a>
+        <a href="https://x.com/Annointedgr81" class="hover:text-white transition-colors"><img src="https://www.svgrepo.com/show/475689/twitter-color.svg" alt="X (Twitter)" class="h-8"></a>
+        <a href="https://github.com/happylove32c" class="hover:text-white transition-colors"><img src="./public/github-repo-git-octocat-svgrepo-com.svg" alt="GitHub" class="h-8"></a>
+        <a href="https://www.youtube.com/@annointedloveday"><img src="https://www.svgrepo.com/show/448261/youtube.svg" alt="" class="h-8"></a>
+      </div>
+    </section>
+
+  </main>
+
+    <!-- ============================ FOOTER ============================ -->
+    <footer class="py-8 text-center text-gray-600 text-xs border-t border-white/5">
+    <p>
+        © 2026 Annointed Loveday — Made by
+        <a href="https://instagram.com/the_3.nigma" target="_blank" rel="noopener noreferrer"
+        class="hover:text-white transition-colors">The_3.nigma</a>
+        &amp;
+        <a href="https://github.com/ALTR32" target="_blank" rel="noopener noreferrer"
+        class="hover:text-white transition-colors">ALTR</a>.
+    </p>
+    </footer>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <!-- Third-party: GSAP core + ScrollTrigger, Lenis (smooth scroll) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+
+  <!-- Utilities -->
+  <script src="./js/utils/split-words.js" defer></script>
+
+  <!-- Animations (per section) -->
+  <script src="./js/animations/hero.js" defer></script>
+  <script src="./js/animations/reveal.js" defer></script>
+
+  <!-- Behaviour -->
+  <script src="./js/interactions.js" defer></script>
+  <script src="./js/nav.js" defer></script>
+  <script src="./js/smooth-scroll.js" defer></script>
+
+  <!-- Entry point: runs last -->
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
